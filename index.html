@@ -142,13 +142,15 @@
   a.shot{display:block;width:fit-content;max-width:100%;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
   a.shot img{display:block;max-width:100%;height:auto}
   small.cap{display:block;color:var(--muted);font-size:.8rem}
-  dialog#aviso{margin:auto;border:0;border-radius:24px;padding:26px 22px 20px;max-width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 60px rgba(13,40,90,.35)}
+  dialog#aviso{margin:auto;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:24px;padding:26px 22px 20px;max-width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 60px rgba(13,40,90,.35)}
   dialog#aviso::backdrop{background:rgba(10,30,70,.55)}
   dialog#aviso .pk{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--act);margin-bottom:6px}
   dialog#aviso h2:focus{outline:none}
   dialog#aviso h2{font-size:1.5rem;font-weight:800;line-height:1.15;margin-bottom:10px;color:var(--blue)}
   dialog#aviso p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
   dialog#aviso b{color:var(--ink)}
+  dialog#aviso .dor{color:var(--ink);font-size:1.02rem;font-weight:500}
+  dialog#aviso .fine{font-size:.78rem;margin:12px 0 0;text-align:center}
   dialog#aviso .sig{color:var(--ink);font-weight:700;margin:4px 0 16px}
   dialog#aviso .btn{width:100%;margin:0;border:0;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
   .linkbtn{background:none;border:0;padding:8px 0 0;font:inherit;font-size:inherit;color:var(--blue);font-weight:600;text-decoration:underline;cursor:pointer}
@@ -419,18 +421,19 @@
 <dialog id="aviso" aria-labelledby="aviso-t">
   <p class="pk">Protótipo</p>
   <h2 id="aviso-t" tabindex="-1" autofocus>Oi, aqui é a Caca!</h2>
-  <p>Este site é o protótipo do <b>Uni QR Code</b>, projeto que eu fiz com o Zidian e o Luan Marques. A ideia é simples: você aponta a câmera para um QR Code no campus e chega direto na informação de que precisa, sem rodar de setor em setor.</p>
-  <p>As datas, os caminhos do SIGAA e os contatos vieram dos sites oficiais da UFS, mas este <b>não é um site oficial</b> da universidade. Na dúvida, confirme no SIGAA ou no setor.</p>
-  <p>Obrigada por testar!</p>
+  <p class="dor">Quem nunca perdeu meia hora no SIGAA atrás de uma declaração? Ou rodou o campus inteiro procurando o setor certo, só para ouvir "não é aqui"?</p>
+  <p>Foi pensando nisso que eu, o Zidian e o Luan criamos o <b>Uni QR Code</b>: você aponta a câmera para um QR Code no campus e, em segundos, chega no que precisa. Sem fila, sem labirinto, sem depender de quem já sabe o caminho.</p>
+  <p>O que você vai ver aqui é <b>só uma amostra</b>. Imagine um QR na porta de cada setor mostrando o horário e o que dá para resolver ali, um aviso antes de cada prazo vencer, a universidade inteira explicada no seu bolso. <b>Isso é só o começo do que a gente consegue fazer.</b></p>
   <p class="sig">Caca, Zidian e Luan</p>
-  <form method="dialog"><button class="btn" value="ok">Entendi, vamos lá</button></form>
+  <form method="dialog"><button class="btn" value="ok">Bora explorar</button></form>
+  <p class="fine">Protótipo acadêmico. Os dados vêm dos sites oficiais da UFS, mas este não é um site oficial da universidade. Na dúvida, confirme no SIGAA ou no setor.</p>
 </dialog>
 
 <script>
 {
   const d = document.getElementById('aviso');
-  let seen = false; try { seen = localStorage.getItem('aviso') === '1'; } catch (e) {}
-  const mark = () => { try { localStorage.setItem('aviso', '1'); } catch (e) {} };
+  let seen = false; try { seen = localStorage.getItem('aviso2') === '1'; } catch (e) {}
+  const mark = () => { try { localStorage.setItem('aviso2', '1'); } catch (e) {} };
   if (!seen && d.showModal) d.showModal();
   d.addEventListener('close', mark);
   d.querySelector('form').addEventListener('submit', mark);
