@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Uni QR Code: a universidade na palma da sua mão">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="icon" href="img/marca.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" href="fonts/Outfit.ttf" as="font" type="font/ttf" crossorigin>
 <style>
   @font-face{font-family:Outfit;src:url(fonts/Outfit.ttf) format("truetype");font-weight:100 900;font-display:swap}
@@ -32,12 +32,12 @@
   /* barra do topo */
   .bar{background:var(--blue);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
   .bar .in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;gap:10px;text-decoration:none}
-  .bar img{width:34px;height:34px;border-radius:50%}
+  .bar img{width:32px;height:32px;border-radius:9px}
   .bar b{font-size:1.1rem;font-weight:600}
   .bar span{margin-left:auto;font-size:.78rem;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:2px 10px;opacity:.9}
 
   /* capa */
-  .hero{position:relative;background:var(--blue);color:#fff;padding:10px 16px 64px;overflow:hidden}
+  .hero{position:relative;background:var(--blue);color:#fff;padding:10px 16px 26px;overflow:hidden}
   .hero::before{content:"";position:absolute;right:-120px;top:-140px;width:360px;height:360px;border-radius:50%;
     background:radial-gradient(circle,#1e63d0 0%,rgba(13,71,161,0) 68%)}
   .hero .in{position:relative;max-width:var(--w);margin:0 auto}
@@ -142,6 +142,16 @@
   a.shot{display:block;width:fit-content;max-width:100%;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
   a.shot img{display:block;max-width:100%;height:auto}
   small.cap{display:block;color:var(--muted);font-size:.8rem}
+  dialog#aviso{margin:auto;border:0;border-radius:24px;padding:26px 22px 20px;max-width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 60px rgba(13,40,90,.35)}
+  dialog#aviso::backdrop{background:rgba(10,30,70,.55)}
+  dialog#aviso .pk{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--act);margin-bottom:6px}
+  dialog#aviso h2:focus{outline:none}
+  dialog#aviso h2{font-size:1.5rem;font-weight:800;line-height:1.15;margin-bottom:10px;color:var(--blue)}
+  dialog#aviso p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+  dialog#aviso b{color:var(--ink)}
+  dialog#aviso .sig{color:var(--ink);font-weight:700;margin:4px 0 16px}
+  dialog#aviso .btn{width:100%;margin:0;border:0;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
+  .linkbtn{background:none;border:0;padding:8px 0 0;font:inherit;font-size:inherit;color:var(--blue);font-weight:600;text-decoration:underline;cursor:pointer}
   ul.ans{margin:6px 0 0;padding-left:18px;color:var(--muted)}
   ul.ans li{margin-top:4px}
   ul.ans b,details p b{color:var(--ink)}
@@ -183,7 +193,7 @@
 <body>
 
 <header class="bar"><a class="in" href="#">
-  <img src="img/icon.png" alt="">
+  <img src="img/marca.svg" alt="">
   <b>Uni QR Code</b>
   <span>Protótipo</span>
 </a></header>
@@ -403,8 +413,31 @@
 
 <footer>
   Uni QR Code é um protótipo acadêmico. Não é um portal oficial da UFS e não substitui o SIGAA: orienta o estudante e indica o canal oficial.
+  <br><button type="button" class="linkbtn" id="sobre">Sobre este protótipo</button>
 </footer>
 
+<dialog id="aviso" aria-labelledby="aviso-t">
+  <p class="pk">Protótipo</p>
+  <h2 id="aviso-t" tabindex="-1" autofocus>Oi, aqui é a Caca!</h2>
+  <p>Este site é o protótipo do <b>Uni QR Code</b>, projeto que eu fiz com o Zidian e o Luan Marques. A ideia é simples: você aponta a câmera para um QR Code no campus e chega direto na informação de que precisa, sem rodar de setor em setor.</p>
+  <p>As datas, os caminhos do SIGAA e os contatos vieram dos sites oficiais da UFS, mas este <b>não é um site oficial</b> da universidade. Na dúvida, confirme no SIGAA ou no setor.</p>
+  <p>Obrigada por testar!</p>
+  <p class="sig">Caca, Zidian e Luan</p>
+  <form method="dialog"><button class="btn" value="ok">Entendi, vamos lá</button></form>
+</dialog>
+
+<script>
+{
+  const d = document.getElementById('aviso');
+  let seen = false; try { seen = localStorage.getItem('aviso') === '1'; } catch (e) {}
+  const mark = () => { try { localStorage.setItem('aviso', '1'); } catch (e) {} };
+  if (!seen && d.showModal) d.showModal();
+  d.addEventListener('close', mark);
+  d.querySelector('form').addEventListener('submit', mark);
+  d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
+  document.getElementById('sobre').addEventListener('click', () => d.showModal());
+}
+</script>
 <script>
 {
   addEventListener('hashchange', () => scrollTo(0, 0));
