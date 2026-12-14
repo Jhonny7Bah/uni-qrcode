@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/Outfit.ttf" as="font" type="font/ttf" crossorigin>
 <style>
   @font-face{font-family:Outfit;src:url(fonts/Outfit.ttf) format("truetype");font-weight:100 900;font-display:swap}
-  :root{--blue:#0d47a1;--orange:#ff7a1a;--act:#e5640c;--ink:#10223a;--muted:#5f6673;--line:#e3e6eb;--tint:#eaf1fb}
+  :root{--w:528px;--wp:528px;--blue:#0d47a1;--orange:#ff7a1a;--act:#e5640c;--ink:#10223a;--muted:#5f6673;--line:#e3e6eb;--tint:#eaf1fb}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   body{font:17px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
   a{color:inherit}
@@ -20,7 +20,7 @@
 
   /* barra do topo */
   .bar{background:var(--blue);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
-  .bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .bar .in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;gap:10px;text-decoration:none}
   .bar img{width:34px;height:34px;border-radius:50%}
   .bar b{font-size:1.1rem;font-weight:600}
   .bar span{margin-left:auto;font-size:.78rem;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:2px 10px;opacity:.9}
@@ -29,7 +29,7 @@
   .hero{position:relative;background:var(--blue);color:#fff;padding:10px 16px 64px;overflow:hidden}
   .hero::before{content:"";position:absolute;right:-120px;top:-140px;width:360px;height:360px;border-radius:50%;
     background:radial-gradient(circle,#1e63d0 0%,rgba(13,71,161,0) 68%)}
-  .hero .in{position:relative;max-width:560px;margin:0 auto}
+  .hero .in{position:relative;max-width:var(--w);margin:0 auto}
   .hero h1{font-size:2.35rem;line-height:1.02;font-weight:800;letter-spacing:-.5px}
   .hero h1 em{font-style:normal;color:var(--orange)}
   .hero p{margin:10px 0 18px;opacity:.9}
@@ -38,7 +38,8 @@
     box-shadow:0 10px 30px rgba(0,0,0,.18)}
   .wave{display:block;width:100%;height:44px;margin-top:-1px}
 
-  main,section{max-width:560px;margin:0 auto;padding:0 16px}
+  main{max-width:calc(var(--w) + 32px);margin:0 auto;padding:0 16px}
+  section{max-width:calc(var(--wp) + 32px);margin:0 auto;padding:0 16px}
   h2.lbl{font-size:1.15rem;font-weight:700;margin:0 0 12px}
   .grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .grid a{display:flex;flex-direction:column;gap:10px;height:100%;padding:18px 16px;border-radius:20px;background:var(--tint);text-decoration:none;transition:transform .12s}
@@ -98,6 +99,12 @@
   .acts a:first-child{background:var(--act);color:#fff}
   a.mail{display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;padding:6px 0}
   p.links a{color:var(--blue);font-weight:700;display:inline-block;padding:6px 0}
+  .sec{background:var(--tint);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+  .sec b{display:block;font-weight:700}
+  .sec .o{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+  .sec dl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:.92rem}
+  .sec dt{color:var(--muted)}
+  .sec dd a{color:var(--blue);font-weight:700}
   .acc details{margin-bottom:8px}
   .acc details[open]{background:#fff;box-shadow:inset 0 0 0 2px #c9d8ef}
   ol.path{list-style:none;margin:12px 0 0;padding:0}
@@ -116,8 +123,36 @@
   .btn{display:flex;justify-content:center;align-items:center;gap:8px;margin:24px 0 6px;padding:16px;border-radius:14px;background:var(--act);color:#fff;font-weight:700;text-decoration:none;font-size:1.2rem}
   .note{font-size:.82rem;color:var(--muted)}
 
-  footer{max-width:560px;margin:32px auto 0;padding:18px 16px 30px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+  footer{max-width:calc(var(--wp) + 32px);margin:32px auto 0;padding:18px 16px 30px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* tablet e computador */
+  @media (min-width:720px){
+    :root{--w:688px;--wp:688px}
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero{padding-bottom:80px}
+    .hero h1{font-size:3rem}
+    .wave{height:60px}
+    .page h1{font-size:2.4rem}
+  }
+  @media (min-width:1024px){
+    :root{--w:992px;--wp:760px}
+    body{font-size:18px}
+    .hero{padding:28px 16px 80px}
+    .hero h1{font-size:4rem;max-width:15ch}
+    .hero p{font-size:1.2rem;margin:16px 0 22px}
+    .hero input{max-width:620px;font-size:17px;padding:17px 18px 17px 50px}
+    .hero::before{width:620px;height:620px;right:-160px;top:-220px}
+    .wave{height:80px}
+    h2.lbl{font-size:1.35rem;margin-bottom:16px}
+    .grid{gap:18px}
+    .grid a{padding:26px 22px;border-radius:24px;gap:12px}
+    .grid svg{width:38px;height:38px}
+    .grid b{font-size:1.2rem}
+    .grid small{font-size:.92rem}
+    .grid a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,71,161,.12)}
+    .help{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){.grid a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -274,21 +309,18 @@
 <section class="page" id="localizacao">
   <a class="back" href="#">‹ Voltar ao início</a>
   <h1>Localização e contatos</h1>
-  <p class="lead">Onde fica o campus e com quem falar antes de se deslocar.</p>
-
-  <div class="place">
-    <p class="pk">Campus de Inovação de Estância</p>
-    <p>Avenida Lourival Batista, s/n, Centro<br>Estância/SE · CEP 49200-000</p>
-    <div class="acts">
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Lourival+Batista%2C+Est%C3%A2ncia%2C+SE" target="_blank" rel="noopener">Ver no mapa</a>
-      <a href="tel:+557931946535">Ligar (79) 3194-6535</a>
-      <a href="mailto:campusest@academico.ufs.br">E-mail da direção</a>
+  <p class="lead">Onde fica cada campus e com quem falar antes de se deslocar. Qual é o seu campus?</p>
+  <div class="chips" id="l-campus"></div>
+  <div id="l-out" hidden>
+    <div class="place">
+      <p class="pk" id="l-nome"></p>
+      <p id="l-end"></p>
+      <div class="acts" id="l-acts"></div>
     </div>
-  </div>
-
-  <h3>Coordenação do seu curso</h3>
-  <p class="note" style="margin-bottom:10px">Em Estância, cada curso tem um núcleo. É a primeira porta para matrícula, aproveitamento e dúvidas do curso.</p>
-  <div class="acc">
+    <div id="l-est" hidden>
+      <h3>Coordenação do seu curso</h3>
+      <p class="note" style="margin-bottom:10px">Em Estância, cada curso tem um núcleo. É a primeira porta para matrícula, aproveitamento e dúvidas do curso.</p>
+      <div class="acc">
     <details><summary>Ciência de Dados</summary><p>Núcleo de Ciência de Dados – NCDE<br>Coordenação pro tempore: Prof. Dr. Oscar Felipe Falcão Raposo</p><a class="mail" href="mailto:ncde@academico.ufs.br">ncde@academico.ufs.br</a></details>
     <details><summary>Biotecnologia</summary><p>Núcleo de Biotecnologia – NBTE<br>Coordenação pro tempore: Prof. Dr. Charles dos Santos Estevam</p><a class="mail" href="mailto:nbte@academico.ufs.br">nbte@academico.ufs.br</a></details>
     <details><summary>Engenharia de Produção</summary><p>Núcleo de Engenharia de Produção – NEPE<br>Coordenação pro tempore: Prof.ª Dr.ª Isabelly Pereira da Silva</p><a class="mail" href="mailto:nepe@academico.ufs.br">nepe@academico.ufs.br</a></details>
@@ -296,25 +328,18 @@
     <details><summary>Gestão Ambiental</summary><p>Núcleo de Gestão Ambiental – NGAE<br>Coordenação pro tempore: Prof. Dr. Jefferson Arlen Freitas</p><a class="mail" href="mailto:ngae@academico.ufs.br">ngae@academico.ufs.br</a></details>
     <details><summary>Gestão e Empreendedorismo</summary><p>Núcleo de Gestão e Empreendedorismo – NGEE<br>Coordenação pro tempore: Prof. Dr. Raimundo Rodrigues Gomes Filho</p><a class="mail" href="mailto:ngee@academico.ufs.br">ngee@academico.ufs.br</a></details>
   </div>
-
-  <h3>Outros atendimentos</h3>
+    </div>
+    <div id="l-set-box"><h3>Setores de atendimento</h3><div id="l-set"></div></div>
+    <p class="note" style="margin-top:12px" id="l-src"></p>
+  </div>
+  <p class="note" id="l-hint">Toque no seu campus para ver endereço, mapa e contatos.</p>
+  <h3>Em qualquer campus</h3>
   <div class="rows">
-    <div><span class="k">CAA</span><span class="v">Coordenação de Administração Acadêmica<small>Aproveitamento, prorrogação, dispensa com justificativa, colação de grau. Veja <a href="#solicitacoes">Solicitações</a>.</small></span></div>
+    <div><span class="k">Coordenação</span><span class="v">A coordenação do seu curso é a primeira porta para dúvidas acadêmicas.</span></div>
     <div><span class="k">Biblioteca</span><span class="v">Catálogo, renovação e reservas pelo Pergamum<small><a href="https://pergamum.bibliotecas.ufs.br/" target="_blank" rel="noopener">pergamum.bibliotecas.ufs.br</a></small></span></div>
     <div><span class="k">Telefones</span><span class="v">Lista oficial de ramais da UFS<small><a href="https://www.sipac.ufs.br/public/jsp/telefones/lista_linhas_telefonicas.jsf" target="_blank" rel="noopener">Abrir lista de telefones</a></small></span></div>
   </div>
-
-  <h3>Outros campi</h3>
-  <div class="acc">
-    <details><summary>São Cristóvão</summary><p>Cidade Univ. Prof. José Aloísio de Campos<br>Av. Marcelo Deda Chagas, s/n, Rosa Elze</p><p class="links"><a href="tel:+557931946600">Ligar (79) 3194-6600</a> · <a href="https://goo.gl/maps/E4vAQNy8w2P2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-    <details><summary>Aracaju</summary><p>Campus Prof. João Cardoso Nascimento<br>Rua Cláudio Batista, s/n, Cidade Nova</p><p class="links"><a href="tel:+557921051700">Ligar (79) 2105-1700</a> · <a href="https://goo.gl/maps/rRUwtAZvg3N2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-    <details><summary>Itabaiana</summary><p>Campus Prof. Alberto Carvalho<br>Av. Vereador Olímpio Grande, s/n</p><p class="links"><a href="tel:+557934328200">Ligar (79) 3432-8200</a> · <a href="https://goo.gl/maps/Stmy7JqcHEy" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-    <details><summary>Laranjeiras</summary><p>Praça Samuel de Oliveira, s/n, Centro</p><p class="links"><a href="tel:+557931947176">Ligar (79) 3194-7176</a> · <a href="https://goo.gl/maps/5kHfGAuVMBy" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-    <details><summary>Lagarto</summary><p>Campus Prof. Antônio Garcia Filho<br>Av. Governador Marcelo Déda, 13, Centro</p><p class="links"><a href="tel:+557936322072">Ligar (79) 3632-2072</a> · <a href="https://goo.gl/maps/SaRg6kXGngx" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-    <details><summary>Nossa Senhora da Glória</summary><p>Campus do Sertão<br>Rodovia Engenheiro Jorge Neto, km 3, Silos</p><p class="links"><a href="tel:+557931947127">Ligar (79) 3194-7127</a> · <a href="https://goo.gl/maps/BJBHnKXxnRF2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-  </div>
-  <p class="note" style="margin-top:12px">Fonte: sites oficiais estancia.ufs.br e ufs.br, consultados em dezembro de 2026.</p>
-  <a class="btn" href="https://estancia.ufs.br/pagina/32981-contatos" target="_blank" rel="noopener">Site oficial do campus</a>
+  <p class="note" style="margin-top:12px">Dados dos sites oficiais da UFS, consultados em dezembro de 2026. Horários podem mudar; confirme antes de ir.</p>
 </section>
 
 <!-- ===================== DÚVIDAS ===================== -->
@@ -439,6 +464,34 @@
     e.currentTarget.textContent = on ? 'Mostrar o que já passou' : 'Ocultar o que já passou';
   });
   render();
+  // ---- localização por campus ----
+  const LOC = {"sc": {"nome": "São Cristóvão", "full": "Cidade Universitária Prof. José Aloísio de Campos", "end": "Av. Marcelo Deda Chagas, s/n, Rosa Elze<br>São Cristóvão/SE · CEP 49107-230", "tel": ["(79) 3194-6600"], "mapa": "https://goo.gl/maps/E4vAQNy8w2P2", "mail": null, "set": [{"n": "CAA – Divisão de Controle Acadêmico (DICAC)", "o": "Pedidos acadêmicos: aproveitamento, dispensa, prorrogação, colação de grau.", "l": "Térreo do prédio da Reitoria", "h": "Segunda a sexta, 7h às 19h, sem fechar para almoço", "t": ["(79) 3194-7180", "(79) 3194-6503"], "m": "dicac@academico.ufs.br"}, {"n": "Biblioteca Central (BICEN)", "o": "Acervo, empréstimo e salas de estudo.", "l": null, "h": "Segunda a sexta, 7h às 22h (entrada até 30 min antes)", "t": null, "m": null}, {"n": "Assistência estudantil (PROEST)", "o": "Auxílios, bolsas e apoio ao estudante.", "l": "Térreo do prédio da Reitoria", "h": "Segunda a sexta, 7h às 19h", "t": ["(79) 3194-6409", "(79) 3194-7691"], "m": "proest@academico.ufs.br"}, {"n": "Divisão de Bolsas (PROEST/CODAE)", "o": "Dúvidas sobre bolsas e auxílios.", "l": "Térreo do prédio da Reitoria, perto da saída lateral", "h": "Segunda a sexta, 7h às 19h", "t": ["(79) 3194-6428", "(79) 3194-6419"], "m": "central.bolsas@academico.ufs.br"}], "src": "prograd.ufs.br (DICAC), bibliotecas.ufs.br e proest.ufs.br"}, "aju": {"nome": "Aracaju", "full": "Campus da Saúde Prof. João Cardoso Nascimento", "end": "Rua Cláudio Batista, s/n, Cidade Nova<br>Aracaju/SE · CEP 49060-108", "tel": ["(79) 2105-1700"], "mapa": "https://goo.gl/maps/rRUwtAZvg3N2", "mail": null, "set": [{"n": "Biblioteca da Saúde (BISAU)", "o": "Acervo da área da saúde, salas de leitura e multimídia.", "l": null, "h": "Segunda a quinta, 7h30 às 17h30; sexta, 7h30 às 16h30", "t": ["(79) 3194-7230"], "m": "bisau@academico.ufs.br"}], "src": "ufs.br e bibliotecas.ufs.br"}, "est": {"nome": "Estância", "full": "Campus de Inovação de Estância", "end": "Avenida Lourival Batista, s/n, Centro<br>Estância/SE · CEP 49200-000", "tel": ["(79) 3194-6535"], "mapa": "https://www.google.com/maps/search/?api=1&query=Avenida+Lourival+Batista%2C+Est%C3%A2ncia%2C+SE", "mail": "campusest@academico.ufs.br", "set": [], "src": "estancia.ufs.br"}, "ita": {"nome": "Itabaiana", "full": "Campus Prof. Alberto Carvalho", "end": "Av. Vereador Olímpio Grande, s/n<br>Itabaiana/SE · CEP 49506-036", "tel": ["(79) 3432-8200"], "mapa": "https://goo.gl/maps/Stmy7JqcHEy", "mail": null, "set": [{"n": "Biblioteca do Campus (BICAMPI)", "o": "Empréstimo, renovação e salas de estudo.", "l": null, "h": "Segunda a sexta, 8h às 22h (empréstimos até 21h45)", "t": ["(79) 3432-8244"], "m": "bicampi@academico.ufs.br"}], "src": "ufs.br e bibliotecas.ufs.br"}, "lar": {"nome": "Laranjeiras", "full": "Campus de Laranjeiras", "end": "Praça Samuel de Oliveira, s/n, Centro<br>Laranjeiras/SE · CEP 49170-000", "tel": ["(79) 3194-7176"], "mapa": "https://goo.gl/maps/5kHfGAuVMBy", "mail": null, "set": [{"n": "Divisão Acadêmico-Pedagógica", "o": "Atividades de ensino e orientação acadêmica do campus.", "l": null, "h": null, "t": ["(79) 3194-7192"], "m": "daped.campuslar@academico.ufs.br"}, {"n": "Divisão de Assistência Estudantil", "o": "Programas de assistência, acompanhamento social e psicológico.", "l": null, "h": null, "t": ["(79) 3194-7142"], "m": "ssdaest.campuslar@academico.ufs.br"}, {"n": "Biblioteca do Campus (BICAL)", "o": "Acervo e sala multimídia.", "l": "Antigo Teatro Santo Antônio", "h": null, "t": ["(79) 3194-7175"], "m": "bical@academico.ufs.br"}], "src": "laranjeiras.ufs.br e bibliotecas.ufs.br"}, "lag": {"nome": "Lagarto", "full": "Campus Prof. Antônio Garcia Filho", "end": "Av. Governador Marcelo Déda, 13, Centro<br>Lagarto/SE · CEP 49400-000", "tel": ["(79) 3632-2100"], "mapa": "https://goo.gl/maps/SaRg6kXGngx", "mail": null, "set": [{"n": "Divisão Acadêmica (DIAC)", "o": "Matrícula, histórico, trancamento, aproveitamento, colação de grau e carteira estudantil.", "l": null, "h": null, "t": ["(79) 3632-2073"], "m": null}, {"n": "Divisão de Assistência Estudantil (DAE)", "o": "Auxílios e apoio ao estudante.", "l": null, "h": "Segunda a sexta, 7h às 19h", "t": ["(79) 3632-2075"], "m": "dae.atendimento@academico.ufs.br"}, {"n": "Biblioteca de Lagarto (BILAG)", "o": "Acervo principalmente da área da saúde.", "l": null, "h": "Segunda a sexta, 7h10 às 18h50", "t": ["(79) 3632-2061"], "m": "bilag@academico.ufs.br"}], "src": "lagarto.ufs.br"}, "glo": {"nome": "N. Sra. da Glória", "full": "Campus do Sertão", "end": "Rodovia Eng. Jorge Neto, km 3, s/n, Silos<br>Nossa Senhora da Glória/SE · CEP 49680-000", "tel": ["(79) 3194-7127"], "mapa": "https://goo.gl/maps/BJBHnKXxnRF2", "mail": "campusser@academico.ufs.br", "set": [{"n": "Secretaria multidepartamental (acadêmica)", "o": "Atendimento acadêmico aos estudantes.", "l": "Prédio administrativo, ao lado da área de vivência", "h": "Segunda a sexta, 7h às 19h", "t": ["(79) 3194-7186"], "m": "ufsser.secretaria@academico.ufs.br"}, {"n": "Biblioteca do Campus do Sertão (BISER)", "o": "Acervo e estudo.", "l": "Em frente ao auditório", "h": "Segunda a sexta, 7h às 18h", "t": ["(79) 3194-7188"], "m": "biser.ufs@academico.ufs.br"}, {"n": "Assistência Estudantil", "o": "Auxílios e apoio ao estudante.", "l": "Prédio administrativo, ao lado da área de vivência", "h": "Segunda a sexta, 8h às 12h e 13h às 17h", "t": ["(79) 3194-7067"], "m": "ufsser.ae@academico.ufs.br"}, {"n": "Núcleo de Tecnologia da Informação", "o": "Acesso à rede e sistemas.", "l": "Ao lado da secretaria da UAB, em frente à área de vivência", "h": "Segunda a sexta, 8h às 12h e 13h às 17h", "t": ["(79) 3194-7187"], "m": "ufsser.nti@academico.ufs.br"}], "src": "campusdosertao.ufs.br"}};
+  const ORD = ['sc','aju','est','ita','lar','lag','glo'];
+  const tel = s => 'tel:+55' + s.replace(/\D/g, '');
+  const lshow = k => {
+    const c = LOC[k];
+    [...$('l-campus').children].forEach((b, i) => b.setAttribute('aria-pressed', ORD[i] === k));
+    $('l-nome').textContent = c.full;
+    $('l-end').innerHTML = c.end;
+    $('l-acts').innerHTML = '<a href="' + c.mapa + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+      c.tel.map(x => '<a href="' + tel(x) + '">Ligar ' + x + '</a>').join('') +
+      (c.mail ? '<a href="mailto:' + c.mail + '">E-mail da direção</a>' : '');
+    $('l-est').hidden = k !== 'est';
+    $('l-set-box').hidden = !c.set.length;
+    $('l-set').innerHTML = c.set.map(s => '<div class="sec"><b>' + esc(s.n) + '</b><p class="o">' + esc(s.o) + '</p><dl>' +
+      (s.l ? '<dt>Local</dt><dd>' + esc(s.l) + '</dd>' : '') +
+      (s.h ? '<dt>Horário</dt><dd>' + esc(s.h) + '</dd>' : '') +
+      (s.t ? '<dt>Telefone</dt><dd>' + s.t.map(x => '<a href="' + tel(x) + '">' + x + '</a>').join(' · ') + '</dd>' : '') +
+      (s.m ? '<dt>E-mail</dt><dd><a href="mailto:' + s.m + '">' + s.m + '</a></dd>' : '') +
+      '</dl></div>').join('');
+    $('l-src').textContent = 'Fonte: ' + c.src + '.';
+    $('l-out').hidden = false; $('l-hint').hidden = true;
+    try { localStorage.setItem('loc', k); } catch (e) {}
+  };
+  $('l-campus').innerHTML = ORD.map(k => '<button type="button" aria-pressed="false">' + LOC[k].nome + '</button>').join('');
+  [...$('l-campus').children].forEach((b, i) => b.addEventListener('click', () => lshow(ORD[i])));
+  let lk = null; try { lk = localStorage.getItem('loc') || (JSON.parse(localStorage.getItem('cal') || '{}').campus); } catch (e) {}
+  if (lk && LOC[lk]) lshow(lk);
 }
 </script>
 </body>
