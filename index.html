@@ -3,211 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060b1f">
-<title>Uni QR Code — A universidade na palma da sua mão</title>
+<meta name="theme-color" content="#0d47a1">
+<meta name="color-scheme" content="light">
+<title>Uni QR Code</title>
 <meta name="description" content="Protótipo acadêmico do Uni QR Code: orientação simplificada aos serviços acadêmicos.">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <style>
-  :root{
-    --bg:#060b1f; --bg2:#0b1f4b; --card:#0f1b3d; --line:#1f3266;
-    --cyan:#00b4e6; --blue:#2f6bff; --violet:#7b4dff;
-    --text:#eef3ff; --muted:#9fb0d4;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(120% 60% at 50% 0%,#13245a 0%,var(--bg) 60%) fixed,var(--bg);
-    color:var(--text);min-height:100vh;line-height:1.45;
-  }
-  .wrap{max-width:520px;margin:0 auto;padding:0 16px 32px}
-  header img{display:block;width:100%;height:auto;border-radius:0 0 18px 18px;
-    box-shadow:0 8px 30px rgba(47,107,255,.25)}
-  .hello{text-align:center;margin:18px 0 14px}
-  .hello h1{font-size:1.25rem;font-weight:700}
-  .hello p{color:var(--muted);font-size:.95rem;margin-top:4px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .tile{
-    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
-    padding:16px 14px;border-radius:16px;text-decoration:none;color:var(--text);
-    background:linear-gradient(160deg,var(--card),#0a1430);
-    border:1px solid var(--line);min-height:112px;
-    transition:transform .12s,border-color .12s;
-  }
-  .tile:active{transform:scale(.97)}
-  .tile:hover{border-color:var(--cyan)}
-  .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--cyan),var(--violet))}
-  .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .tile b{font-size:.98rem;line-height:1.2}
-  .tile small{color:var(--muted);font-size:.78rem;margin-top:-6px}
+  :root{--blue:#0d47a1;--ink:#1a1d23;--muted:#5f6673;--line:#e3e6eb;--soft:#f4f6f9}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+  a{color:inherit}
+  .bar{background:var(--blue);color:#fff;padding:14px 16px calc(14px);padding-top:max(14px,env(safe-area-inset-top))}
+  .bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .bar img{width:34px;height:34px;border-radius:50%}
+  .bar b{font-size:1.05rem;font-weight:600}
+  .bar span{margin-left:auto;font-size:.8rem;opacity:.8}
+  main,section{max-width:560px;margin:0 auto;padding:0 16px}
 
-  /* telas de detalhe */
-  .page{display:none}
+  .intro{background:var(--blue);color:#fff;padding:6px 16px 22px}
+  .intro .in{max-width:560px;margin:0 auto}
+  .intro h1{font-size:1.5rem;line-height:1.2;font-weight:700;margin-bottom:14px}
+  .intro input{width:100%;font-size:16px;padding:13px 14px;border:0;border-radius:8px;color:var(--ink);background:#fff}
+  .intro input:focus{outline:3px solid #90caf9}
+
+  h2.lbl{font-size:.85rem;font-weight:600;color:var(--muted);margin:22px 0 4px}
+  ul.list{list-style:none}
+  ul.list a{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+  ul.list a:active{background:var(--soft)}
+  ul.list svg{flex:none;width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  ul.list .t{flex:1}
+  ul.list .t b{display:block;font-weight:600}
+  ul.list .t small{color:var(--muted);font-size:.85rem}
+  ul.list .chev{width:18px;height:18px;stroke:#a0a7b3}
+  #none{display:none;color:var(--muted);padding:18px 2px}
+
+  .help{margin:26px 0 0;padding:16px;background:var(--soft);border-radius:8px;font-size:.92rem;color:var(--muted)}
+  .help b{color:var(--ink)}
+
+  /* telas internas */
+  .page{display:none;padding-bottom:8px}
   .page:target{display:block}
-  .page:target ~ .home{display:none}
-  .top{display:flex;align-items:center;gap:12px;padding:18px 0 8px}
-  .back{color:var(--cyan);text-decoration:none;font-weight:600;font-size:.95rem;
-    padding:8px 12px;border:1px solid var(--line);border-radius:999px}
-  .page h2{font-size:1.35rem;margin:10px 0 4px;display:flex;align-items:center;gap:10px}
-  .page .lead{color:var(--muted);margin-bottom:14px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-  .box h3{font-size:1rem;margin-bottom:8px;color:var(--cyan)}
-  .box ol,.box ul{padding-left:20px}
-  .box li{margin:4px 0}
-  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:600}
-  details p{color:var(--muted);margin-top:8px}
-  .cta{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;
-    padding:14px;border-radius:14px;margin-top:6px;
-    background:linear-gradient(90deg,var(--blue),var(--violet))}
-  .cal{display:flex;gap:12px;align-items:center}
-  .cal .d{min-width:58px;text-align:center;border-radius:10px;padding:6px 4px;
-    background:linear-gradient(135deg,var(--cyan),var(--blue));font-weight:700;font-size:.8rem}
+  body:has(.page:target) .home{display:none}
+  .back{display:inline-flex;align-items:center;gap:6px;margin:16px 0 6px;color:var(--blue);font-weight:600;text-decoration:none;padding:6px 0}
+  .page h1{font-size:1.5rem;line-height:1.2;margin-bottom:6px}
+  .page .lead{color:var(--muted);margin-bottom:18px}
+  .page h3{font-size:1.02rem;margin:20px 0 8px}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 38px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+  .page p{margin-bottom:8px}
+  .rows{border-top:1px solid var(--line)}
+  .rows div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .rows dt,.rows .k{flex:none;width:86px;font-weight:600;color:var(--blue)}
+  .rows .v{flex:1}
+  .rows .v small{display:block;color:var(--muted);font-size:.88rem}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--blue);font-weight:400;font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin:8px 0 0}
+  .btn{display:block;text-align:center;margin:22px 0 4px;padding:14px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+  .note{font-size:.8rem;color:var(--muted)}
 
-  /* avaliação */
-  .rate{margin-top:22px;text-align:center}
-  .rate p{color:var(--muted);font-size:.9rem;margin-bottom:8px}
-  .stars{display:flex;justify-content:center;gap:8px}
-  .stars button{font-size:1.5rem;background:none;border:1px solid var(--line);color:var(--muted);
-    width:46px;height:46px;border-radius:12px;cursor:pointer}
-  .stars button.on{color:#ffd54a;border-color:#ffd54a}
-  #thanks{color:var(--cyan);margin-top:8px;min-height:1.2em;font-size:.9rem}
-
-  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.75rem}
-  footer strong{color:var(--text)}
+  footer{max-width:560px;margin:30px auto 0;padding:18px 16px 28px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- ============ DOCUMENTOS ============ -->
-  <section class="page" id="documentos">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>📄 Documentos</h2>
-    <p class="lead">Como emitir os documentos mais pedidos pelos estudantes.</p>
-    <details open><summary>Declaração de vínculo</summary>
-      <p>No SIGAA: <b>Portal do Discente → Ensino → Emitir Declaração de Vínculo</b>. O documento sai em PDF, com código de autenticação.</p></details>
-    <details><summary>Histórico escolar</summary>
-      <p>No SIGAA: <b>Portal do Discente → Ensino → Emitir Histórico</b>. Serve para estágio, bolsa e transferência.</p></details>
-    <details><summary>Atestado de matrícula</summary>
-      <p>No SIGAA: <b>Portal do Discente → Ensino → Atestado de Matrícula</b>, com as disciplinas do semestre.</p></details>
-    <details><summary>Não consegui emitir. E agora?</summary>
-      <p>Procure a coordenação do seu curso ou o setor de registro acadêmico. Veja a localização em <a href="#localizacao" style="color:var(--cyan)">Localização dos setores</a>.</p></details>
-    <a class="cta" href="https://www.sigaa.ufs.br/" target="_blank" rel="noopener">Ir ao canal oficial (SIGAA) ↗</a>
-  </section>
+<header class="bar"><div class="in">
+  <img src="img/icon.png" alt="">
+  <b>Uni QR Code</b>
+  <span>Protótipo</span>
+</div></header>
 
-  <!-- ============ INFORMAÇÕES ACADÊMICAS ============ -->
-  <section class="page" id="informacoes">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>🎓 Informações acadêmicas</h2>
-    <p class="lead">O básico da vida acadêmica, explicado de forma simples.</p>
-    <div class="box"><h3>Matrícula e rematrícula</h3>
-      <p>Acontece em períodos definidos no calendário acadêmico, pelo SIGAA. Fique atento às fases de ajuste e de rematrícula.</p></div>
-    <div class="box"><h3>Trancamento</h3>
-      <p>É possível trancar disciplinas ou o período dentro dos prazos do calendário. Converse com a coordenação antes.</p></div>
-    <div class="box"><h3>Bolsas e auxílios</h3>
-      <p>Editais de monitoria, iniciação científica e assistência estudantil são divulgados no portal institucional.</p></div>
-    <a class="cta" href="https://www.ufs.br/" target="_blank" rel="noopener">Ir ao portal institucional ↗</a>
-  </section>
+<!-- ===================== INÍCIO ===================== -->
+<div class="home">
+  <div class="intro"><div class="in">
+    <h1>Do que você precisa hoje?</h1>
+    <input id="q" type="search" placeholder="Ex.: histórico, trancamento, biblioteca" aria-label="Buscar serviço" autocomplete="off">
+  </div></div>
 
-  <!-- ============ CALENDÁRIO ============ -->
-  <section class="page" id="calendario">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>📅 Calendário</h2>
-    <p class="lead">Datas importantes do semestre (exemplo ilustrativo).</p>
-    <div class="box cal"><div class="d">MAR</div><div><b>Início das aulas</b><br><small style="color:var(--muted)">Primeira semana letiva</small></div></div>
-    <div class="box cal"><div class="d">MAR</div><div><b>Ajuste de matrícula</b><br><small style="color:var(--muted)">Inclusão e exclusão de disciplinas</small></div></div>
-    <div class="box cal"><div class="d">MAI</div><div><b>Prazo de trancamento</b><br><small style="color:var(--muted)">Último dia para trancar disciplinas</small></div></div>
-    <div class="box cal"><div class="d">JUL</div><div><b>Fim do período</b><br><small style="color:var(--muted)">Lançamento das notas finais</small></div></div>
-    <a class="cta" href="https://www.ufs.br/" target="_blank" rel="noopener">Ver calendário oficial ↗</a>
-  </section>
+  <main>
+    <h2 class="lbl">Serviços</h2>
+    <ul class="list" id="list">
+      <li data-k="documentos declaração vínculo histórico atestado matrícula pdf">
+        <a href="#documentos">
+          <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          <span class="t"><b>Documentos</b><small>Declaração de vínculo, histórico, atestado</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li data-k="informações acadêmicas matrícula rematrícula trancamento bolsa auxílio monitoria">
+        <a href="#informacoes">
+          <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          <span class="t"><b>Informações acadêmicas</b><small>Matrícula, trancamento, bolsas</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li data-k="calendário datas prazos aulas semestre período">
+        <a href="#calendario">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+          <span class="t"><b>Calendário</b><small>Prazos e datas do semestre</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li data-k="solicitações pedido requerimento aproveitamento revisão nota carteira">
+        <a href="#solicitacoes">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <span class="t"><b>Solicitações</b><small>Aproveitamento, revisão de nota, carteira</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li data-k="localização setores onde fica biblioteca coordenação mapa prédio">
+        <a href="#localizacao">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span class="t"><b>Localização dos setores</b><small>Onde fica cada atendimento</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li data-k="dúvidas frequentes perguntas senha sigaa ajuda">
+        <a href="#duvidas">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+          <span class="t"><b>Dúvidas frequentes</b><small>Senha do SIGAA, setor certo e mais</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
+    </ul>
+    <p id="none">Nenhum serviço encontrado. Tente outra palavra.</p>
 
-  <!-- ============ SOLICITAÇÕES ============ -->
-  <section class="page" id="solicitacoes">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>📝 Solicitações</h2>
-    <p class="lead">Qual é o caminho certo para cada pedido.</p>
-    <div class="box"><h3>Aproveitamento de disciplinas</h3>
-      <ol><li>Junte a ementa e o histórico da outra instituição.</li>
-          <li>Abra a solicitação com a coordenação do curso.</li>
-          <li>Acompanhe o resultado pelo SIGAA.</li></ol></div>
-    <div class="box"><h3>Revisão de nota</h3>
-      <ol><li>Converse primeiro com o professor da disciplina.</li>
-          <li>Se necessário, formalize o pedido no departamento.</li></ol></div>
-    <div class="box"><h3>Carteira estudantil</h3>
-      <p>Solicitação feita pelo canal indicado pela universidade, com foto e comprovante de matrícula.</p></div>
-    <a class="cta" href="https://www.sigaa.ufs.br/" target="_blank" rel="noopener">Ir ao canal oficial (SIGAA) ↗</a>
-  </section>
-
-  <!-- ============ LOCALIZAÇÃO ============ -->
-  <section class="page" id="localizacao">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>📍 Localização dos setores</h2>
-    <p class="lead">Onde fica cada setor (exemplo ilustrativo).</p>
-    <div class="box"><h3>Biblioteca central</h3><p>Empréstimos, renovação e salas de estudo.</p></div>
-    <div class="box"><h3>Coordenações de curso</h3><p>Matrícula, aproveitamento e orientação acadêmica.</p></div>
-    <div class="box"><h3>Departamento de Administração Acadêmica</h3><p>Registro acadêmico, diplomas e documentos oficiais.</p></div>
-    <div class="box"><h3>Assistência estudantil</h3><p>Auxílios, bolsas e apoio ao estudante.</p></div>
-    <a class="cta" href="https://www.google.com/maps/search/Universidade+Federal+de+Sergipe" target="_blank" rel="noopener">Abrir no mapa ↗</a>
-  </section>
-
-  <!-- ============ DÚVIDAS ============ -->
-  <section class="page" id="duvidas">
-    <div class="top"><a class="back" href="#">← Início</a></div>
-    <h2>❓ Dúvidas frequentes</h2>
-    <p class="lead">As perguntas que os estudantes mais fazem.</p>
-    <details><summary>Esqueci minha senha do SIGAA. O que faço?</summary>
-      <p>Use a opção "Esqueci minha senha" na tela de login. Se não funcionar, procure o suporte de TI.</p></details>
-    <details><summary>Como sei qual setor procurar?</summary>
-      <p>Comece pela coordenação do seu curso: ela orienta ou encaminha para o setor certo.</p></details>
-    <details><summary>O Uni QR Code substitui o SIGAA?</summary>
-      <p>Não. Ele orienta o estudante e direciona ao canal oficial. As solicitações continuam nos sistemas da universidade.</p></details>
-    <details><summary>Onde encontro os QR Codes?</summary>
-      <p>Em cartazes, adesivos e placas nos pontos de maior circulação do campus.</p></details>
-  </section>
-
-  <!-- ============ INÍCIO ============ -->
-  <main class="home">
-    <header><img src="img/logo.jpg" alt="Uni QR Code — A universidade na palma da mão"></header>
-    <div class="hello">
-      <h1>Olá, estudante! 👋</h1>
-      <p>Escolha o serviço que você procura</p>
-    </div>
-    <nav class="grid">
-      <a class="tile" href="#documentos"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><b>Documentos</b><small>Declarações e histórico</small></a>
-      <a class="tile" href="#informacoes"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><b>Informações acadêmicas</b><small>Matrícula, bolsas</small></a>
-      <a class="tile" href="#calendario"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><b>Calendário</b><small>Datas importantes</small></a>
-      <a class="tile" href="#solicitacoes"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>Solicitações</b><small>Pedidos e requerimentos</small></a>
-      <a class="tile" href="#localizacao"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Localização dos setores</b><small>Onde fica cada setor</small></a>
-      <a class="tile" href="#duvidas"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span><b>Dúvidas frequentes</b><small>Perguntas comuns</small></a>
-    </nav>
-
-    <div class="rate">
-      <p>Como foi sua experiência?</p>
-      <div class="stars" id="stars">
-        <button aria-label="1">★</button><button aria-label="2">★</button><button aria-label="3">★</button><button aria-label="4">★</button><button aria-label="5">★</button>
-      </div>
-      <div id="thanks"></div>
-    </div>
+    <div class="help"><b>Não achou o que procurava?</b><br>Procure a coordenação do seu curso. Ela orienta ou encaminha para o setor responsável.</div>
   </main>
-
-  <footer>
-    <p><strong>Uni QR Code</strong> · Protótipo acadêmico · UFS</p>
-    <p>Modelo ilustrativo da proposta, não é um portal oficial da UFS.<br>Não substitui o SIGAA: orienta o estudante e o direciona ao canal oficial.</p>
-  </footer>
 </div>
 
+<!-- ===================== DOCUMENTOS ===================== -->
+<section class="page" id="documentos">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Documentos</h1>
+  <p class="lead">Os documentos mais pedidos saem direto no SIGAA, em PDF, sem ir a nenhum setor.</p>
+  <h3>Declaração de vínculo</h3>
+  <ol class="steps">
+    <li>Entre no SIGAA com seu login.</li>
+    <li>Abra o <b>Portal do Discente</b>.</li>
+    <li>Vá em <b>Ensino → Emitir Declaração de Vínculo</b>.</li>
+    <li>Baixe o PDF. Ele já vem com código de autenticação.</li>
+  </ol>
+  <h3>Outros documentos</h3>
+  <div class="rows">
+    <div><span class="k">Histórico</span><span class="v">Ensino → Emitir Histórico<small>Para estágio, bolsa e transferência</small></span></div>
+    <div><span class="k">Atestado</span><span class="v">Ensino → Atestado de Matrícula<small>Lista as disciplinas do semestre</small></span></div>
+  </div>
+  <a class="btn" href="https://www.sigaa.ufs.br/" target="_blank" rel="noopener">Abrir o SIGAA</a>
+  <p class="note">Caminhos de exemplo para a demonstração.</p>
+</section>
+
+<!-- ===================== INFORMAÇÕES ===================== -->
+<section class="page" id="informacoes">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Informações acadêmicas</h1>
+  <p class="lead">O básico da vida acadêmica, sem precisar perguntar em vários lugares.</p>
+  <div class="rows">
+    <div><span class="k">Matrícula</span><span class="v">Feita pelo SIGAA nos períodos do calendário.<small>Depois dela, há uma fase de ajuste.</small></span></div>
+    <div><span class="k">Trancamento</span><span class="v">De disciplina ou do período, dentro do prazo.<small>Converse com a coordenação antes.</small></span></div>
+    <div><span class="k">Bolsas</span><span class="v">Monitoria, iniciação científica e assistência estudantil.<small>Editais publicados no portal da universidade.</small></span></div>
+  </div>
+  <a class="btn" href="https://www.ufs.br/" target="_blank" rel="noopener">Ir ao portal da universidade</a>
+</section>
+
+<!-- ===================== CALENDÁRIO ===================== -->
+<section class="page" id="calendario">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Calendário</h1>
+  <p class="lead">Os prazos que mais pegam os estudantes de surpresa.</p>
+  <div class="rows">
+    <div><span class="k">Março</span><span class="v">Início das aulas</span></div>
+    <div><span class="k">Março</span><span class="v">Ajuste de matrícula<small>Incluir ou tirar disciplinas</small></span></div>
+    <div><span class="k">Maio</span><span class="v">Último dia para trancar disciplinas</span></div>
+    <div><span class="k">Julho</span><span class="v">Fim do período e notas finais</span></div>
+  </div>
+  <p class="note" style="margin-top:10px">Datas de exemplo para a demonstração.</p>
+  <a class="btn" href="https://www.ufs.br/" target="_blank" rel="noopener">Ver o calendário oficial</a>
+</section>
+
+<!-- ===================== SOLICITAÇÕES ===================== -->
+<section class="page" id="solicitacoes">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Solicitações</h1>
+  <p class="lead">Para cada pedido, o caminho certo, na ordem certa.</p>
+  <h3>Aproveitamento de disciplinas</h3>
+  <ol class="steps">
+    <li>Separe a ementa e o histórico da outra instituição.</li>
+    <li>Abra a solicitação com a coordenação do seu curso.</li>
+    <li>Acompanhe o resultado pelo SIGAA.</li>
+  </ol>
+  <h3>Revisão de nota</h3>
+  <ol class="steps">
+    <li>Converse primeiro com o professor da disciplina.</li>
+    <li>Se não resolver, formalize o pedido no departamento.</li>
+  </ol>
+  <a class="btn" href="https://www.sigaa.ufs.br/" target="_blank" rel="noopener">Abrir o SIGAA</a>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section class="page" id="localizacao">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Localização dos setores</h1>
+  <p class="lead">Antes de ir, veja qual setor resolve o seu caso.</p>
+  <div class="rows">
+    <div><span class="k">Biblioteca</span><span class="v">Empréstimo, renovação e salas de estudo</span></div>
+    <div><span class="k">Coordenação</span><span class="v">Matrícula, aproveitamento e orientação do curso</span></div>
+    <div><span class="k">DAA</span><span class="v">Registro acadêmico, diplomas e documentos oficiais</span></div>
+    <div><span class="k">Assistência</span><span class="v">Auxílios, bolsas e apoio ao estudante</span></div>
+  </div>
+  <a class="btn" href="https://www.google.com/maps/search/Universidade+Federal+de+Sergipe" target="_blank" rel="noopener">Abrir no mapa</a>
+</section>
+
+<!-- ===================== DÚVIDAS ===================== -->
+<section class="page" id="duvidas">
+  <a class="back" href="#">‹ Voltar</a>
+  <h1>Dúvidas frequentes</h1>
+  <p class="lead">As perguntas que mais chegam aos setores.</p>
+  <details><summary>Esqueci a senha do SIGAA</summary>
+    <p>Use "Esqueci minha senha" na tela de login. Se não funcionar, procure o suporte de TI.</p></details>
+  <details><summary>Não sei qual setor procurar</summary>
+    <p>Comece pela coordenação do seu curso. Ela orienta ou encaminha para o setor certo.</p></details>
+  <details><summary>O Uni QR Code substitui o SIGAA?</summary>
+    <p>Não. Ele explica o caminho e leva ao canal oficial. Os pedidos continuam nos sistemas da universidade.</p></details>
+  <details><summary>Onde ficam os QR Codes?</summary>
+    <p>Em cartazes, adesivos e placas nos pontos de maior circulação do campus.</p></details>
+</section>
+
+<footer>
+  Uni QR Code é um protótipo acadêmico. Não é um portal oficial da UFS e não substitui o SIGAA: orienta o estudante e indica o canal oficial.
+</footer>
+
 <script>
-  // volta ao topo ao trocar de tela
+{
   addEventListener('hashchange', () => scrollTo(0, 0));
-  // avaliação de 1 a 5 (apenas demonstração, nada é enviado)
-  const btns = document.querySelectorAll('#stars button');
-  btns.forEach((b, i) => b.addEventListener('click', () => {
-    btns.forEach((x, j) => x.classList.toggle('on', j <= i));
-    document.getElementById('thanks').textContent = 'Obrigado! Sua avaliação ajuda a melhorar o serviço.';
-  }));
+  const q = document.getElementById('q');
+  const items = [...document.querySelectorAll('#list li')];
+  const none = document.getElementById('none');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim());
+    let n = 0;
+    items.forEach(li => {
+      const ok = !v || norm(li.dataset.k + ' ' + li.textContent).includes(v);
+      li.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    none.style.display = n ? 'none' : 'block';
+  });
+}
 </script>
 </body>
 </html>
