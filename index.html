@@ -90,6 +90,14 @@
   .ev .tag{display:inline-block;margin-bottom:4px;font-size:.72rem;font-weight:700;color:#fff;background:var(--act);border-radius:99px;padding:1px 8px;text-decoration:none}
   #c-list.hide .past{display:none}
   details.how{margin-top:22px}
+  .place{background:var(--blue);color:#fff;border-radius:20px;padding:18px 16px;margin-bottom:8px}
+  .place .pk{font-weight:700;font-size:1.1rem;margin-bottom:4px}
+  .place p{margin-bottom:12px;opacity:.95}
+  .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .acts a{flex:1 1 auto;text-align:center;background:#fff;color:var(--blue);font-weight:700;text-decoration:none;border-radius:12px;padding:11px 12px;font-size:.92rem;min-height:44px}
+  .acts a:first-child{background:var(--act);color:#fff}
+  a.mail{display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;padding:6px 0}
+  p.links a{color:var(--blue);font-weight:700;display:inline-block;padding:6px 0}
   .acc details{margin-bottom:8px}
   .acc details[open]{background:#fff;box-shadow:inset 0 0 0 2px #c9d8ef}
   ol.path{list-style:none;margin:12px 0 0;padding:0}
@@ -146,7 +154,7 @@
         <b>Solicitações</b><small>Aproveitamento, revisão de nota</small></a></li>
       <li data-k="localização setores onde fica biblioteca coordenação mapa prédio"><a href="#localizacao">
         <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <b>Localização dos setores</b><small>Onde fica cada um</small></a></li>
+        <b>Localização dos setores</b><small>Endereço, mapa e contatos</small></a></li>
       <li data-k="dúvidas frequentes perguntas senha sigaa ajuda"><a href="#duvidas">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
         <b>Dúvidas frequentes</b><small>Senha do SIGAA e mais</small></a></li>
@@ -265,16 +273,48 @@
 <!-- ===================== LOCALIZAÇÃO ===================== -->
 <section class="page" id="localizacao">
   <a class="back" href="#">‹ Voltar ao início</a>
-  <h1>Localização dos setores</h1>
-  <p class="lead">Antes de ir, veja qual setor resolve o seu caso.</p>
-  <p class="note" style="margin:-8px 0 14px">Exemplo ilustrativo. A versão final teria os prédios e horários reais.</p>
-  <div class="rows">
-    <div><span class="k">Biblioteca</span><span class="v">Empréstimo, renovação e salas de estudo</span></div>
-    <div><span class="k">Coordenação</span><span class="v">Matrícula, aproveitamento e orientação do curso</span></div>
-    <div><span class="k">CAA</span><span class="v">Coordenação de Administração Acadêmica<small>Aproveitamento, dispensa, trancamento total e colação de grau</small></span></div>
-    <div><span class="k">Assistência</span><span class="v">Auxílios, bolsas e apoio ao estudante</span></div>
+  <h1>Localização e contatos</h1>
+  <p class="lead">Onde fica o campus e com quem falar antes de se deslocar.</p>
+
+  <div class="place">
+    <p class="pk">Campus de Inovação de Estância</p>
+    <p>Avenida Lourival Batista, s/n, Centro<br>Estância/SE · CEP 49200-000</p>
+    <div class="acts">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Lourival+Batista%2C+Est%C3%A2ncia%2C+SE" target="_blank" rel="noopener">Ver no mapa</a>
+      <a href="tel:+557931946535">Ligar (79) 3194-6535</a>
+      <a href="mailto:campusest@academico.ufs.br">E-mail da direção</a>
+    </div>
   </div>
-  <a class="btn" href="https://www.google.com/maps/search/Universidade+Federal+de+Sergipe" target="_blank" rel="noopener">Abrir no mapa</a>
+
+  <h3>Coordenação do seu curso</h3>
+  <p class="note" style="margin-bottom:10px">Em Estância, cada curso tem um núcleo. É a primeira porta para matrícula, aproveitamento e dúvidas do curso.</p>
+  <div class="acc">
+    <details><summary>Ciência de Dados</summary><p>Núcleo de Ciência de Dados – NCDE<br>Coordenação pro tempore: Prof. Dr. Oscar Felipe Falcão Raposo</p><a class="mail" href="mailto:ncde@academico.ufs.br">ncde@academico.ufs.br</a></details>
+    <details><summary>Biotecnologia</summary><p>Núcleo de Biotecnologia – NBTE<br>Coordenação pro tempore: Prof. Dr. Charles dos Santos Estevam</p><a class="mail" href="mailto:nbte@academico.ufs.br">nbte@academico.ufs.br</a></details>
+    <details><summary>Engenharia de Produção</summary><p>Núcleo de Engenharia de Produção – NEPE<br>Coordenação pro tempore: Prof.ª Dr.ª Isabelly Pereira da Silva</p><a class="mail" href="mailto:nepe@academico.ufs.br">nepe@academico.ufs.br</a></details>
+    <details><summary>Engenharia Têxtil</summary><p>Núcleo de Engenharia Têxtil – NETXE<br>Coordenação pro tempore: Prof. Dr. Roberto Rodrigues de Souza</p><a class="mail" href="mailto:netxe@academico.ufs.br">netxe@academico.ufs.br</a></details>
+    <details><summary>Gestão Ambiental</summary><p>Núcleo de Gestão Ambiental – NGAE<br>Coordenação pro tempore: Prof. Dr. Jefferson Arlen Freitas</p><a class="mail" href="mailto:ngae@academico.ufs.br">ngae@academico.ufs.br</a></details>
+    <details><summary>Gestão e Empreendedorismo</summary><p>Núcleo de Gestão e Empreendedorismo – NGEE<br>Coordenação pro tempore: Prof. Dr. Raimundo Rodrigues Gomes Filho</p><a class="mail" href="mailto:ngee@academico.ufs.br">ngee@academico.ufs.br</a></details>
+  </div>
+
+  <h3>Outros atendimentos</h3>
+  <div class="rows">
+    <div><span class="k">CAA</span><span class="v">Coordenação de Administração Acadêmica<small>Aproveitamento, prorrogação, dispensa com justificativa, colação de grau. Veja <a href="#solicitacoes">Solicitações</a>.</small></span></div>
+    <div><span class="k">Biblioteca</span><span class="v">Catálogo, renovação e reservas pelo Pergamum<small><a href="https://pergamum.bibliotecas.ufs.br/" target="_blank" rel="noopener">pergamum.bibliotecas.ufs.br</a></small></span></div>
+    <div><span class="k">Telefones</span><span class="v">Lista oficial de ramais da UFS<small><a href="https://www.sipac.ufs.br/public/jsp/telefones/lista_linhas_telefonicas.jsf" target="_blank" rel="noopener">Abrir lista de telefones</a></small></span></div>
+  </div>
+
+  <h3>Outros campi</h3>
+  <div class="acc">
+    <details><summary>São Cristóvão</summary><p>Cidade Univ. Prof. José Aloísio de Campos<br>Av. Marcelo Deda Chagas, s/n, Rosa Elze</p><p class="links"><a href="tel:+557931946600">Ligar (79) 3194-6600</a> · <a href="https://goo.gl/maps/E4vAQNy8w2P2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+    <details><summary>Aracaju</summary><p>Campus Prof. João Cardoso Nascimento<br>Rua Cláudio Batista, s/n, Cidade Nova</p><p class="links"><a href="tel:+557921051700">Ligar (79) 2105-1700</a> · <a href="https://goo.gl/maps/rRUwtAZvg3N2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+    <details><summary>Itabaiana</summary><p>Campus Prof. Alberto Carvalho<br>Av. Vereador Olímpio Grande, s/n</p><p class="links"><a href="tel:+557934328200">Ligar (79) 3432-8200</a> · <a href="https://goo.gl/maps/Stmy7JqcHEy" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+    <details><summary>Laranjeiras</summary><p>Praça Samuel de Oliveira, s/n, Centro</p><p class="links"><a href="tel:+557931947176">Ligar (79) 3194-7176</a> · <a href="https://goo.gl/maps/5kHfGAuVMBy" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+    <details><summary>Lagarto</summary><p>Campus Prof. Antônio Garcia Filho<br>Av. Governador Marcelo Déda, 13, Centro</p><p class="links"><a href="tel:+557936322072">Ligar (79) 3632-2072</a> · <a href="https://goo.gl/maps/SaRg6kXGngx" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+    <details><summary>Nossa Senhora da Glória</summary><p>Campus do Sertão<br>Rodovia Engenheiro Jorge Neto, km 3, Silos</p><p class="links"><a href="tel:+557931947127">Ligar (79) 3194-7127</a> · <a href="https://goo.gl/maps/BJBHnKXxnRF2" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+  </div>
+  <p class="note" style="margin-top:12px">Fonte: sites oficiais estancia.ufs.br e ufs.br, consultados em dezembro de 2026.</p>
+  <a class="btn" href="https://estancia.ufs.br/pagina/32981-contatos" target="_blank" rel="noopener">Site oficial do campus</a>
 </section>
 
 <!-- ===================== DÚVIDAS ===================== -->
