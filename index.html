@@ -75,6 +75,11 @@
   .rows .v small{display:block;color:var(--muted);font-size:.88rem}
   .rows .k small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
   .dates .k{width:96px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chips button{font:inherit;font-size:.95rem;font-weight:600;color:var(--blue);background:#fff;border:2px solid #c9d8ef;border-radius:99px;padding:9px 14px;min-height:44px;cursor:pointer}
+  .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .dates .past{opacity:.5}
+  .dates .past .v::after{content:"Prazo encerrado";display:block;font-size:.8rem;color:var(--muted)}
   ul.menu{list-style:none;background:var(--tint);border-radius:20px;padding:4px 16px}
   ul.menu li{padding:13px 0;border-bottom:1px solid #d6e2f3}
   ul.menu li:last-child{border-bottom:0}
@@ -182,26 +187,22 @@
 <section class="page" id="calendario">
   <a class="back" href="#">‹ Voltar ao início</a>
   <h1>Calendário</h1>
-  <p class="lead">Próximos prazos do Campus de Estância, do fim de 2026.2 ao começo de 2027.1.</p>
-  <div class="rows dates">
-    <div><span class="k">18 dez<small>2026</small></span><span class="v">Último dia para pedir à CAA dispensa de matrícula ou trancamento total de 2026.2<small>Só com justificativa comprovada</small></span></div>
-    <div><span class="k">21 dez<small>2026</small></span><span class="v">Fim do período letivo 2026.2</span></div>
-    <div><span class="k">11 jan<small>2027</small></span><span class="v">Abre o prazo para pedir à CAA aproveitamento de disciplinas</span></div>
-    <div><span class="k">10 a 15 fev<small>2027</small></span><span class="v">Matrícula para 2027.1<small>SIGAA: Ensino → Matrícula On-Line → Realizar Matrícula</small></span></div>
-    <div><span class="k">19 a 23 fev<small>2027</small></span><span class="v">Reformulação de matrícula e pedido de ensino individual</span></div>
-    <div><span class="k">1 a 12 mar<small>2027</small></span><span class="v">Pedido de Aproveitamento de Estudos à CAA</span></div>
-    <div><span class="k">15 mar<small>2027</small></span><span class="v">Início das aulas de 2027.1</span></div>
+  <p class="lead">Próximos prazos, do fim de 2026 ao começo de 2027.1. Qual é o seu campus?</p>
+  <div class="chips" id="campi" role="group" aria-label="Escolha o campus"></div>
+  <div id="cal-out" hidden>
+    <div class="rows dates" id="cal-rows"></div>
+    <p class="note" style="margin-top:10px" id="cal-src"></p>
   </div>
-  <p class="note" style="margin-top:10px">Fonte: calendários acadêmicos do Campus de Estância (Portarias nº 198/2026 e nº 1332/2026), publicados pela Prograd/UFS.</p>
+  <p class="note" id="cal-hint">Toque no seu campus para ver os prazos.</p>
   <h3>Como ver o calendário completo</h3>
   <ol class="steps">
     <li>Abra o site da <b>Prograd</b> (prograd.ufs.br).</li>
     <li>No menu da página, abra <b>Calendários Acadêmicos</b>.</li>
     <li>Escolha o seu campus, por exemplo <b>Calendários Acadêmicos - Estância</b>.</li>
-    <li>Toque no período desejado (<b>2027.1 e 2027.2</b> ou <b>2026.1 e 2026.2</b>) para baixar o PDF.</li>
+    <li>Toque no período desejado para baixar o PDF.</li>
   </ol>
   <p class="note">Também dá para consultar no SIGAA: Ensino → Consultar Calendário Acadêmico.</p>
-  <a class="btn" href="https://prograd.ufs.br/pagina/33207-calendarios-do-campus-de-estancia" target="_blank" rel="noopener">Abrir calendários de Estância</a>
+  <a class="btn" id="cal-btn" href="https://prograd.ufs.br/pagina/20034-calendarios-academicos" target="_blank" rel="noopener">Abrir calendários da Prograd</a>
 </section>
 
 <!-- ===================== SOLICITAÇÕES ===================== -->
@@ -293,6 +294,52 @@
     });
     none.style.display = n ? 'none' : 'block';
   });
+
+  // ---- calendário por campus ----
+  const fim = [
+    ['2027-01-11','11 jan','Abre o prazo para pedir à CAA aproveitamento de disciplinas'],
+    ['2027-02-15','10 a 15 fev','Matrícula para 2027.1','SIGAA: Ensino → Matrícula On-Line → Realizar Matrícula'],
+    ['2027-02-23','19 a 23 fev','Reformulação de matrícula e pedido de ensino individual'],
+    ['2027-03-12','1 a 12 mar','Pedido de Aproveitamento de Estudos à CAA'],
+    ['2027-03-15','15 mar','Início das aulas de 2027.1']
+  ];
+  const sem = [
+    ['2026-12-18','18 dez','Último dia para pedir à CAA dispensa de matrícula ou trancamento total de 2026.2','Só com justificativa comprovada'],
+    ['2026-12-21','21 dez','Fim do período letivo 2026.2'], ...fim];
+  const anual = [
+    ['2026-12-11','11 dez','Último dia para pedir à CAA dispensa de matrícula ou trancamento total do ano letivo 2026.1','Só com justificativa comprovada'],
+    ['2026-12-19','19 dez','Fim do ano letivo 2026.1'], ...fim];
+  const P = 'https://prograd.ufs.br/pagina/';
+  const campi = [
+    ['São Cristóvão', sem, P+'25642-calendarios-do-campus-de-sao-cristovao', 'Portarias nº 190/2026 e nº 1332/2026'],
+    ['Aracaju', sem, P+'25683-calendarios-do-campus-de-aracaju', 'Portarias nº 190/2026 e nº 1332/2026'],
+    ['Estância', sem, P+'33207-calendarios-do-campus-de-estancia', 'Portarias nº 198/2026 e nº 1332/2026'],
+    ['Itabaiana', sem, P+'25684-calendarios-do-campus-de-itabaiana', 'Portarias nº 190/2026 e nº 1332/2026'],
+    ['Laranjeiras', sem, P+'25688-calendarios-do-campus-de-laranjeiras', 'Portarias nº 190/2026 e nº 1332/2026'],
+    ['Lagarto', anual, P+'25686-calendarios-do-campus-de-lagarto', 'Portarias nº 201/2026 e nº 1330/2026'],
+    ['N. Sra. da Glória', anual, P+'25690-calendarios-do-campus-de-nossa-senhora-da-gloria', 'Portarias nº 421/2026 e nº 1331/2026']
+  ];
+  const box = document.getElementById('campi');
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const show = i => {
+    const [nome, rows, url, port] = campi[i];
+    [...box.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    document.getElementById('cal-rows').innerHTML = rows.map(([d, k, v, s]) => {
+      const [y, m, dd] = d.split('-').map(Number);
+      const past = new Date(y, m - 1, dd) < today;
+      return '<div' + (past ? ' class="past"' : '') + '><span class="k">' + k + '<small>' + y + '</small></span><span class="v">' + v + (s ? '<small>' + s + '</small>' : '') + '</span></div>';
+    }).join('');
+    document.getElementById('cal-src').textContent = 'Fonte: calendário acadêmico do campus de ' + nome + ' (' + port + '), publicado pela Prograd/UFS.';
+    const btn = document.getElementById('cal-btn');
+    btn.href = url; btn.textContent = 'Abrir calendários de ' + nome;
+    document.getElementById('cal-out').hidden = false;
+    document.getElementById('cal-hint').hidden = true;
+    try { localStorage.setItem('campus', i); } catch (e) {}
+  };
+  box.innerHTML = campi.map(c => '<button type="button" aria-pressed="false">' + c[0] + '</button>').join('');
+  [...box.children].forEach((b, i) => b.addEventListener('click', () => show(i)));
+  let saved = null; try { saved = localStorage.getItem('campus'); } catch (e) {}
+  if (saved !== null && campi[+saved]) show(+saved);
 }
 </script>
 </body>
