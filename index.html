@@ -138,6 +138,10 @@
   summary::after{content:"+";color:var(--act);font-weight:700;font-size:1.4rem;line-height:1}
   details[open] summary::after{content:"−"}
   details p{color:var(--muted);margin:8px 0 0}
+  summary,.grid a,.hits a,.chips button{-webkit-tap-highlight-color:transparent}
+  ul.ans{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+  ul.ans li{margin-top:4px}
+  ul.ans b,details p b{color:var(--ink)}
   .btn{display:flex;justify-content:center;align-items:center;gap:8px;margin:24px 0 6px;padding:16px;border-radius:14px;background:var(--act);color:#fff;font-weight:700;text-decoration:none;font-size:1.2rem}
   .note{font-size:.82rem;color:var(--muted)}
 
@@ -371,7 +375,21 @@
   <details><summary>Quando é a matrícula de 2027.1?</summary>
     <p>De 10 a 15 de fevereiro de 2027, pelo SIGAA (Ensino → Matrícula On-Line → Realizar Matrícula). A reformulação é de 19 a 23 de fevereiro. Vale para todos os campi.</p></details>
   <details><summary>Até quando posso trancar uma disciplina?</summary>
-    <p>O trancamento é pedido pelo SIGAA dentro de um período definido no calendário. Veja as datas do seu campus em <a href="#calendario">Calendário</a>.</p></details>
+    <p>Existem dois prazos:</p>
+    <ul class="ans">
+      <li><b>De uma ou mais disciplinas, pelo SIGAA:</b> só numa janela curta no começo do período.</li>
+      <li><b>Trancamento total, pela CAA:</b> até perto do fim do período, mas só com justificativa comprovada.</li>
+    </ul>
+    <p><b>São Cristóvão, Aracaju, Estância, Itabaiana e Laranjeiras</b></p>
+    <ul class="ans">
+      <li>2026.2: pela CAA até <b>18 de dezembro de 2026</b> (a janela do SIGAA já fechou)</li>
+      <li>2027.1: pelo SIGAA de <b>19 de abril a 7 de maio de 2027</b>; pela CAA até 16 de julho</li>
+    </ul>
+    <p><b>Lagarto e N. Sra. da Glória</b> (ano letivo anual)</p>
+    <ul class="ans">
+      <li>2027: pelo SIGAA de <b>27 de abril a 15 de maio de 2027</b>; pela CAA até 17 de dezembro</li>
+    </ul>
+    <p>Fonte: calendários acadêmicos oficiais da Prograd. Passo a passo em <a href="#solicitacoes">Solicitações</a>.</p></details>
   <details><summary>O que é a CAA?</summary>
     <p>É a Coordenação de Administração Acadêmica. Ela recebe pedidos como aproveitamento de disciplinas, prorrogação de prazo de conclusão e dispensa de matrícula com justificativa.</p></details>
   <details><summary>O Uni QR Code substitui o SIGAA?</summary>
