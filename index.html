@@ -80,12 +80,15 @@
   .chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
   .dates .past{opacity:.5}
   .dates .past .v::after{content:"Prazo encerrado";display:block;font-size:.8rem;color:var(--muted)}
-  ul.menu{list-style:none;background:var(--tint);border-radius:20px;padding:4px 16px}
-  ul.menu li{padding:13px 0;border-bottom:1px solid #d6e2f3}
-  ul.menu li:last-child{border-bottom:0}
-  ul.menu b{display:block;font-weight:600}
-  ul.menu span{display:block;color:var(--blue);font-size:.9rem;line-height:1.35;margin-top:2px}
-  ul.menu small{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+  .acc details{margin-bottom:8px}
+  .acc details[open]{background:#fff;box-shadow:inset 0 0 0 2px #c9d8ef}
+  ol.path{list-style:none;margin:12px 0 0;padding:0}
+  ol.path li{position:relative;padding:7px 0 7px 26px;color:var(--ink);font-size:.95rem}
+  ol.path li::before{content:"";position:absolute;left:6px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  ol.path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:25px;bottom:-9px;width:2px;background:#c9d8ef}
+  ol.path li:last-child{font-weight:700;color:var(--blue)}
+  ol.path li:last-child::before{background:var(--act)}
+  .acc details p{font-size:.88rem}
   details{background:var(--tint);border-radius:16px;padding:16px;margin-bottom:10px}
   summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
   summary::-webkit-details-marker{display:none}
@@ -159,13 +162,13 @@
     <li>Baixe o PDF gerado.</li>
   </ol>
   <h3>Outros documentos</h3>
-  <ul class="menu">
-    <li><b>Atestado de matrícula</b><span>Ensino → Atestado de Matrícula</span></li>
-    <li><b>Histórico</b><span>Ensino → Consultar Histórico</span></li>
-    <li><b>Declaração de percentual cursado</b><span>Ensino → Declaração de Percentual Cursado</span></li>
-    <li><b>Atestado de integralização do curso</b><span>Ensino → Emitir Atestado de Integralização de Curso</span></li>
-    <li><b>Diploma digital</b><span>Ensino → Impressão de Diploma Digital</span></li>
-  </ul>
+  <div class="acc">
+    <details><summary>Atestado de matrícula</summary><ol class="path"><li>Ensino</li><li>Atestado de Matrícula</li></ol></details>
+    <details><summary>Histórico</summary><ol class="path"><li>Ensino</li><li>Consultar Histórico</li></ol></details>
+    <details><summary>Declaração de percentual cursado</summary><ol class="path"><li>Ensino</li><li>Declaração de Percentual Cursado</li></ol></details>
+    <details><summary>Atestado de integralização do curso</summary><ol class="path"><li>Ensino</li><li>Emitir Atestado de Integralização de Curso</li></ol></details>
+    <details><summary>Diploma digital</summary><ol class="path"><li>Ensino</li><li>Impressão de Diploma Digital</li></ol></details>
+  </div>
   <a class="btn" href="https://www.sigaa.ufs.br/sigaa/verTelaLogin.do" target="_blank" rel="noopener">Abrir o SIGAA</a>
 </section>
 
@@ -217,21 +220,21 @@
     <li>Siga o caminho do seu pedido na lista abaixo.</li>
   </ol>
   <h3>Pedidos de ensino</h3>
-  <ul class="menu">
-    <li><b>Trancar uma disciplina</b><span>Ensino → Trancamento de Componente Curricular → Trancar</span><small>Acompanhar: Exibir Andamento do Trancamento</small></li>
-    <li><b>Fazer a matrícula</b><span>Ensino → Matrícula On-Line → Realizar Matrícula</span><small>Fora do prazo: Realizar Matrícula Extraordinária</small></li>
-    <li><b>Cursar disciplina em ensino individual</b><span>Ensino → Solicitações de Ensino Individual → Período Regular → Solicitar Ensino Individual</span><small>Nas férias: Período de Férias → Solicitar Ensino Individual de Férias</small></li>
-    <li><b>Pedir turma de férias</b><span>Ensino → Solicitações de Turma de Férias → Solicitar Turma de Férias</span></li>
-    <li><b>Mudar de curso dentro da UFS</b><span>Ensino → Transferência Interna On-Line → Realizar Solicitação</span></li>
-    <li><b>Permuta acadêmica</b><span>Ensino → Permuta Acadêmica → Realizar Solicitação</span><small>Acompanhar: Ver Processos Inscritos</small></li>
-    <li><b>Dispensa de matrícula</b><span>Ensino → Dispensa de Matrícula → Solicitar Dispensa</span></li>
-  </ul>
+  <div class="acc">
+    <details><summary>Trancar uma disciplina</summary><ol class="path"><li>Ensino</li><li>Trancamento de Componente Curricular</li><li>Trancar</li></ol><p>Acompanhar: Exibir Andamento do Trancamento</p></details>
+    <details><summary>Fazer a matrícula</summary><ol class="path"><li>Ensino</li><li>Matrícula On-Line</li><li>Realizar Matrícula</li></ol><p>Fora do prazo: Realizar Matrícula Extraordinária</p></details>
+    <details><summary>Cursar disciplina em ensino individual</summary><ol class="path"><li>Ensino</li><li>Solicitações de Ensino Individual</li><li>Período Regular</li><li>Solicitar Ensino Individual</li></ol><p>Nas férias: Período de Férias → Solicitar Ensino Individual de Férias</p></details>
+    <details><summary>Pedir turma de férias</summary><ol class="path"><li>Ensino</li><li>Solicitações de Turma de Férias</li><li>Solicitar Turma de Férias</li></ol></details>
+    <details><summary>Mudar de curso dentro da UFS</summary><ol class="path"><li>Ensino</li><li>Transferência Interna On-Line</li><li>Realizar Solicitação</li></ol></details>
+    <details><summary>Permuta acadêmica</summary><ol class="path"><li>Ensino</li><li>Permuta Acadêmica</li><li>Realizar Solicitação</li></ol><p>Acompanhar: Ver Processos Inscritos</p></details>
+    <details><summary>Dispensa de matrícula</summary><ol class="path"><li>Ensino</li><li>Dispensa de Matrícula</li><li>Solicitar Dispensa</li></ol></details>
+  </div>
   <h3>Bolsas, monitoria e estágio</h3>
-  <ul class="menu">
-    <li><b>Bolsa auxílio</b><span>Bolsas → Solicitação de Bolsas → Solicitação de Bolsa Auxílio</span><small>Antes, faça a adesão: Bolsas → Cadastro Único → Aderir ao Cadastro Único</small></li>
-    <li><b>Seleção de monitoria</b><span>Monitoria → Inscrever-se em Seleção de Monitoria</span></li>
-    <li><b>Vagas de estágio</b><span>Estágio → Mural de Vagas</span></li>
-  </ul>
+  <div class="acc">
+    <details><summary>Bolsa auxílio</summary><ol class="path"><li>Bolsas</li><li>Solicitação de Bolsas</li><li>Solicitação de Bolsa Auxílio</li></ol><p>Antes, faça a adesão: Bolsas → Cadastro Único → Aderir ao Cadastro Único</p></details>
+    <details><summary>Seleção de monitoria</summary><ol class="path"><li>Monitoria</li><li>Inscrever-se em Seleção de Monitoria</li></ol></details>
+    <details><summary>Vagas de estágio</summary><ol class="path"><li>Estágio</li><li>Mural de Vagas</li></ol></details>
+  </div>
   <h3>Fora do SIGAA</h3>
   <div class="rows">
     <div><span class="k">Revisão de nota</span><span class="v">Fale primeiro com o professor da disciplina.<small>Se não resolver, formalize o pedido no departamento.</small></span></div>
