@@ -133,7 +133,7 @@
   ol.path li:last-child::before{background:var(--act)}
   .acc details p{font-size:.88rem}
   details{background:var(--tint);border-radius:16px;padding:16px;margin-bottom:10px}
-  summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary{margin:-16px;padding:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--act);font-weight:700;font-size:1.4rem;line-height:1}
   details[open] summary::after{content:"−"}
@@ -324,7 +324,7 @@
     <div><span class="k">Revisão de nota</span><span class="v">Fale primeiro com o professor da disciplina.<small>Se não resolver, formalize o pedido no departamento.</small></span></div>
     <div><span class="k">Aproveitamento</span><span class="v">De disciplinas cursadas em outro curso ou instituição: requerer à CAA.<small>Nos prazos do <a href="#calendario">calendário</a> do seu campus.</small></span></div>
     <div><span class="k">Prorrogação</span><span class="v">Do prazo máximo de conclusão do curso: requerer à CAA.<small>Nos prazos do <a href="#calendario">calendário</a>.</small></span></div>
-    <div><span class="k">Colação de grau</span><span class="v">Para participar da solenidade presencial: requerer à CAA.<small>Em 2026, de 16 nov a 11 dez.</small></span></div>
+    <div><span class="k">Colação de grau</span><span class="v">Para participar da solenidade presencial: requerer à CAA.<small>Em 2027: de 14 jun a 9 jul e de 16 nov a 10 dez (em Lagarto e Glória, só de 16 nov a 10 dez).</small></span></div>
   </div>
   <a class="btn" href="https://www.sigaa.ufs.br/sigaa/verTelaLogin.do" target="_blank" rel="noopener">Abrir o SIGAA</a>
   <p class="note">Os prazos de cada pedido seguem o calendário acadêmico.</p>
@@ -418,33 +418,66 @@
   const IDX = [];
   document.querySelectorAll('section.page').forEach(sec => {
     const page = sec.querySelector('h1').textContent;
-    sec.querySelectorAll('details:not(.how) > summary, .rows > div > .k').forEach(el => {
-      if (el.closest('#l-est')) return;
-      const box = el.parentElement;
-      IDX.push({ sec: sec.id, page, el: box, title: el.textContent, t: norm(el.textContent), b: norm(box.textContent) });
+    sec.querySelectorAll('details:not(.how) > summary, .rows > div > .k, h3').forEach(el => {
+      if (el.closest('#l-est') && el.tagName === 'H3') return;
+      if (el.closest('#l-est')) { const d = el.parentElement; IDX.push({ sec: 'localizacao', page: 'Localização · Estância', campus: 'est', title: 'Coordenação de ' + el.textContent, pre: () => lshow('est'), el: d, t: norm('coordenacao coordenador curso ' + el.textContent), b: norm(d.textContent) }); return; }
+      if (el.closest('#l-out')) return;
+      if (el.tagName === 'H3' && !(el.nextElementSibling && el.nextElementSibling.matches('ol.steps')) || el.textContent === 'Como chegar') return;
+      const box = el.tagName === 'H3' ? el : el.parentElement;
+      const body = el.tagName === 'H3' ? el.textContent + ' ' + el.nextElementSibling.textContent : box.textContent;
+      IDX.push({ sec: sec.id, page, el: box, title: el.textContent, t: norm(el.textContent), b: norm(body) });
     });
   });
+  // setores de cada campus (página Localização)
+  let locDone = false;
+  const addLoc = () => {
+    if (locDone || typeof LOC === 'undefined') return; locDone = true;
+    Object.keys(LOC).forEach(k => LOC[k].set.forEach((s, i) => IDX.push({
+      sec: 'localizacao', page: 'Localização · ' + LOC[k].nome, campus: k, title: s.n,
+      pre: () => lshow(k), el: () => document.querySelectorAll('#l-set .sec')[i],
+      t: norm(s.n), b: norm([s.n, s.o, s.l, s.h, s.t ? 'telefone contato ' + s.t.join(' ') : '', s.m ? 'email ' + s.m : '', LOC[k].nome].join(' '))
+    })));
+  };
+  const STOP = new Set('a o as os e de da do das dos em no na nos nas um uma uns umas para pra por pelo pela com como onde quero queria preciso precisa fica ficam meu minha meus minhas eu que qual quais e tem posso pode ver sobre ao aos se sei saber fazer tirar pedir'.split(' '));
+  const SYN = { carteirinha: 'carteira', rematricula: 'matricula', diplomas: 'diploma', ferias: 'ferias', nota: 'nota', notas: 'nota', livro: 'biblioteca', livros: 'biblioteca', emprestimo: 'biblioteca', telefone: 'telefone', contato: 'telefone', email: 'email', reitoria: 'reitoria' };
+  const stem = w => { w = SYN[w] || w; return w.length > 6 ? w.slice(0, 6) : w; };
+  const has = (txt, w) => w.length <= 3 ? new RegExp('(^|[^a-z0-9])' + w).test(txt) : txt.includes(w);
+  const goEl = h => typeof h.el === 'function' ? h.el() : h.el;
   const go = (h) => {
     addEventListener('hashchange', () => requestAnimationFrame(() => {
-      if (h.el.tagName === 'DETAILS') h.el.open = true;
-      h.el.scrollIntoView({ block: 'center' });
-      h.el.classList.remove('flash'); void h.el.offsetWidth; h.el.classList.add('flash');
+      if (h.pre) h.pre();
+      const el = goEl(h); if (!el) return;
+      if (el.tagName === 'DETAILS') el.open = true;
+      el.scrollIntoView({ block: 'center' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     }), { once: true });
     location.hash = h.sec;
   };
   q.addEventListener('input', () => {
+    addLoc();
     const v = norm(q.value.trim());
+    const words = v.split(/[^a-z0-9]+/).filter(w => w.length > 1 && !STOP.has(w)).map(stem);
     let n = 0;
     items.forEach(li => {
-      const ok = !v || norm(li.dataset.k + ' ' + li.textContent).includes(v);
+      const txt = norm(li.dataset.k + ' ' + li.textContent);
+      const big = words.filter(w => w.length >= 4);
+      const ok = !v || (big.length ? big.some(w => txt.includes(w)) : txt.includes(v));
       li.style.display = ok ? '' : 'none';
       if (ok) n++;
     });
     let hits = [];
-    if (v.length >= 3) {
-      const words = v.split(/\s+/);
-      hits = IDX.map(h => ({ h, s: words.every(w => h.t.includes(w)) ? 2 : words.every(w => h.b.includes(w)) ? 1 : 0 }))
-        .filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 6).map(x => x.h);
+    if (v.length >= 3 && words.length) {
+      let mine = null; try { mine = localStorage.getItem('loc') || JSON.parse(localStorage.getItem('cal') || '{}').campus; } catch (e) {}
+      hits = IDX.map(h => {
+        let s = 0, all = true, inTitle = 0;
+        words.forEach(w => { if (has(h.t, w)) { s += 3; inTitle++; } else if (has(h.b, w)) s += 1; else all = false; });
+        if (all) s += 1;
+        if (has(h.t, words[0])) s += 1;
+        if (h.campus && h.campus === mine) s += 2;
+        return { h, s, ok: all || inTitle > 0 };
+      }).filter(x => x.ok && x.s).sort((a, b) => b.s - a.s);
+      const top = hits.length ? hits[0].s : 0;
+      hits = hits.filter(x => x.s >= top * 0.75).slice(0, 6).map(x => x.h);
     }
     hitList.innerHTML = '';
     hits.forEach(h => {
